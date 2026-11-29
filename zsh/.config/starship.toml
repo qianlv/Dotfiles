@@ -1,0 +1,71 @@
+# Starship 提示符。Windows（PowerShell）、macOS、Linux 共用这一份。
+# 所有配置项：https://starship.rs/config/
+#
+# Windows 下把 %USERPROFILE%\.config\starship.toml 指向（或复制成）这个文件，
+# PowerShell 配置里的 `starship init powershell` 就会用同一套样式。
+
+# 提示符之间不空一行
+add_newline = false
+
+# 第一行：目录、git、语言版本、命令耗时；第二行：输入符
+format = "$directory$git_branch$git_status$nodejs$python$golang$rust$lua$cmd_duration$line_break$jobs$status$character"
+
+# 配色和 Neovim 的 gruvbox-material 主题保持一致
+palette = "gruvbox-material"
+
+[palettes.gruvbox-material]
+grey = "#7c6f64"
+red = "#ea6962"
+orange = "#e78a4e"
+yellow = "#d8a657"
+green = "#a9b665"
+aqua = "#89b482"
+blue = "#7daea3"
+purple = "#d3869b"
+
+[character]
+success_symbol = "[❯](green)"
+error_symbol = "[❯](red)"
+
+[directory]
+style = "blue bold"
+truncation_length = 4
+truncation_symbol = "…/"
+truncate_to_repo = false              # 家目录显示成 ~，例如 ~/Dotfiles
+
+[git_branch]
+style = "purple"
+
+[git_status]
+style = "red"
+
+# 语言版本只在对应项目里才显示（例如有 package.json 时才显示 Node）
+[nodejs]
+style = "green"
+version_format = "v${major}"
+
+[python]
+style = "yellow"
+version_format = "v${major}"
+
+[golang]
+style = "aqua"
+
+[rust]
+style = "orange"
+
+[lua]
+style = "blue"
+
+# 命令超过 3 秒才显示耗时
+[cmd_duration]
+min_time = 3_000
+style = "grey"
+
+[jobs]
+style = "yellow"
+
+# 上一条命令失败时显示退出码
+[status]
+style = "red"
+disabled = false

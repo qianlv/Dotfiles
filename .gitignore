@@ -1,2 +1,4 @@
-lazyvim/lazy-lock.json
 .DS_Store
+
+# 本机专用的 zsh 配置
+zsh/.config/zsh/local.zsh
