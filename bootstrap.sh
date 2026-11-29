@@ -281,15 +281,7 @@ if [[ "$OS" == Linux && ( "$ID" == debian || "$ID" == ubuntu ) ]]; then
   fi
 fi
 
-# ---- 7. Neovim 配置仓库和 tmux 插件管理器 ------------------------------------------
-if [[ ! -d "$XDG_CONFIG_HOME/nvim/.git" ]]; then
-  if [[ -e "$XDG_CONFIG_HOME/nvim" ]]; then
-    die "$XDG_CONFIG_HOME/nvim 已经存在但不是 astronvim_config 仓库，请先处理它"
-  fi
-  log "克隆 Neovim 配置到 $XDG_CONFIG_HOME/nvim"
-  git clone git@github.com:qianlv/astronvim_config.git "$XDG_CONFIG_HOME/nvim"
-fi
-
+# ---- 7. tmux 插件管理器 -------------------------------------------------------------
 # tmux/.tmux.conf 用 TPM 管理插件
 if [[ ! -d "$HOME/.tmux/plugins/tpm/.git" ]]; then
   log "克隆 tmux 插件管理器 TPM"
@@ -297,12 +289,21 @@ if [[ ! -d "$HOME/.tmux/plugins/tpm/.git" ]]; then
 fi
 
 # ---- 8. 建立符号链接 --------------------------------------------------------------
-# zsh/ 和 tmux/ 是 Stow 包，里面的文件会被链接到 ~ 下对应的位置，例如：
-#   zsh/.zshrc                 -> ~/.zshrc
-#   zsh/.config/starship.toml  -> ~/.config/starship.toml
-#   tmux/.tmux.conf            -> ~/.tmux.conf
+# zsh/、tmux/、nvim/ 是 Stow 包，里面的文件会被链接到 ~ 下对应的位置，例如：
+#   zsh/.zshrc                  -> ~/.zshrc
+#   zsh/.config/starship.toml   -> ~/.config/starship.toml
+#   tmux/.tmux.conf             -> ~/.tmux.conf
+#   nvim/.config/nvim/init.lua  -> ~/.config/nvim/init.lua
 # 已经存在的同名文件（不是指向本仓库的链接）会先备份成 <名字>.bak.<时间>。
-STOW_PKGS=(zsh tmux)
+STOW_PKGS=(zsh tmux nvim)
+
+# ~/.config/nvim 以前是单独的 astronvim_config 仓库。整个目录挪开备份，
+# 不然里面残留的 .git 会让 Neovim 的配置目录看起来还是一个 git 仓库。
+if [[ -d "$XDG_CONFIG_HOME/nvim/.git" ]]; then
+  nvim_old="$XDG_CONFIG_HOME/nvim.bak.$(date +%Y%m%d%H%M%S)"
+  log "备份旧的 Neovim 配置仓库：$nvim_old"
+  mv "$XDG_CONFIG_HOME/nvim" "$nvim_old"
+fi
 
 backup_targets() { # backup_targets <包名>
   local pkg=$1 rel target

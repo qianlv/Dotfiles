@@ -1,8 +1,6 @@
 # Dotfiles
 
-[zsh](zsh/)、[tmux](tmux/) 的配置，外加一些模板和笔记。用 [GNU Stow](https://www.gnu.org/software/stow/) 把配置链接到主目录，改仓库里的原件就等于改了正在生效的配置。
-
-Neovim 的配置在单独的仓库 [astronvim_config](https://github.com/qianlv/astronvim_config)（基于 AstroNvim v7），克隆到 `~/.config/nvim`。
+[zsh](zsh/)、[tmux](tmux/)、[Neovim](nvim/) 的配置，外加一些模板和笔记。用 [GNU Stow](https://www.gnu.org/software/stow/) 把配置链接到主目录，改仓库里的原件就等于改了正在生效的配置。
 
 ## 安装
 
@@ -13,13 +11,13 @@ git clone git@github.com:qianlv/Dotfiles.git ~/Dotfiles
 
 `bootstrap.sh` 可以重复运行，已经装好的会跳过。它按顺序做这些事：
 
-1. 用系统的包管理器安装 zsh、tmux、fzf、Starship、Stow，以及 Neovim 需要的编译工具等
+1. 用系统的包管理器安装 zsh、tmux、fzf、Starship、Stow，以及 Neovim 需要的编译工具、Go 等
 2. 生成 `en_US.UTF-8` locale（Linux）
 3. 需要的话安装 nvm 和 Node LTS
 4. 克隆或更新 oh-my-zsh 和第三方插件
 5. 安装最新稳定版 Neovim（Linux）、tree-sitter CLI 和 Go（Debian/Ubuntu）
-6. 克隆 `astronvim_config` 到 `~/.config/nvim`、TPM 到 `~/.tmux/plugins/tpm`
-7. 用 Stow 建立 `zsh/`、`tmux/` 的符号链接。已有的同名文件会先备份成 `<名字>.bak.<时间>`
+6. 克隆 TPM 到 `~/.tmux/plugins/tpm`
+7. 用 Stow 建立 `zsh/`、`tmux/`、`nvim/` 的符号链接。已有的同名文件会先备份成 `<名字>.bak.<时间>`；如果 `~/.config/nvim` 还是以前单独的 `astronvim_config` 仓库，整个目录会备份成 `nvim.bak.<时间>`
 8. 把默认 shell 改成 zsh
 
 **已实测：Debian 13（WSL2）。** macOS（Homebrew）和 Arch 的软件包列表写好了，但还没有在真机上跑过，出错请对照脚本里的列表手动安装。
@@ -42,6 +40,7 @@ git clone git@github.com:qianlv/Dotfiles.git ~/Dotfiles
 | `zsh/.config/zsh/*.zsh` | 模块：插件、环境变量、选项、别名、函数、快捷键、操作系统相关设置 |
 | `zsh/.config/starship.toml` | 提示符 |
 | `tmux/.tmux.conf` | tmux 配置（Stow 包） |
+| `nvim/.config/nvim/` | Neovim 配置，AstroNvim v7（Stow 包），详见其中的 [README](nvim/.config/nvim/README.md) |
 | `templates/clangd/` | `.clang-format`、`.clang-tidy`，需要时拷贝到项目根目录 |
 | `windows/` | Windows 侧的配置，不参与 Stow，手动复制 |
 | `docs/software.md` | 软件清单和常用命令笔记 |
@@ -57,10 +56,10 @@ git clone git@github.com:qianlv/Dotfiles.git ~/Dotfiles
 
 本机专用的设置写到 `~/.config/zsh/local.zsh`，这个文件不进 git，存在就会被加载。
 
-在 `zsh/` 或 `tmux/` 里新增文件后要重新建立链接：
+在某个包里新增文件后要重新建立链接：
 
 ```sh
-stow --no-folding --restow --dir="$HOME/Dotfiles" --target="$HOME" zsh tmux
+stow --no-folding --restow --dir="$HOME/Dotfiles" --target="$HOME" zsh tmux nvim
 ```
 
 ## 更新
@@ -69,7 +68,7 @@ stow --no-folding --restow --dir="$HOME/Dotfiles" --target="$HOME" zsh tmux
 ~/Dotfiles/bootstrap.sh   # 更新 oh-my-zsh、插件、Neovim
 ```
 
-Neovim 的插件在 Neovim 里用 `:AstroUpdate` 更新。
+Neovim 的插件在 Neovim 里用 `:AstroUpdate` 更新，更新后记得提交 `nvim/.config/nvim/lazy-lock.json`。
 
 ## Windows
 

@@ -1,34 +1,16 @@
-# AstroNvim Template
+# Neovim 配置
 
-**NOTE:** This is for AstroNvim v7+ (requires Neovim >= 0.12)
+基于 [AstroNvim](https://github.com/AstroNvim/AstroNvim) v7 的用户配置，需要 Neovim >= 0.12。
 
-A template for getting started with [AstroNvim](https://github.com/AstroNvim/AstroNvim)
+它是 Dotfiles 仓库的 `nvim/` 包，由 GNU Stow 链接到 `~/.config/nvim`。要改请改仓库里的原件：`~/Dotfiles/nvim/.config/nvim/`。
 
-## 🛠️ Installation
+| 文件 | 作用 |
+| --- | --- |
+| `init.lua` | 引导 lazy.nvim，不用改 |
+| `lua/lazy_setup.lua` | lazy.nvim 和 AstroNvim 的入口：AstroNvim 的版本、leader 键 |
+| `lua/community.lua` | 启用的 [astrocommunity](https://github.com/AstroNvim/astrocommunity) 模块：语言包和小插件 |
+| `lua/plugins/` | 自己的插件配置：键位和选项（`astrocore.lua`）、LSP（`astrolsp.lua`）、补全、配色等 |
+| `lua/polish.lua` | 最后执行的环境相关设置，目前是 WSL 剪贴板 |
+| `lazy-lock.json` | 插件版本锁。`:AstroUpdate` 之后会变，要一起提交 |
 
-#### Make a backup of your current nvim and shared folder
-
-```shell
-mv ~/.config/nvim ~/.config/nvim.bak
-mv ~/.local/share/nvim ~/.local/share/nvim.bak
-mv ~/.local/state/nvim ~/.local/state/nvim.bak
-mv ~/.cache/nvim ~/.cache/nvim.bak
-```
-
-#### Create a new user repository from this template
-
-Press the "Use this template" button above to create a new repository to store your user configuration.
-
-You can also just clone this repository directly if you do not want to track your user configuration in GitHub.
-
-#### Clone the repository
-
-```shell
-git clone https://github.com/<your_user>/<your_repository> ~/.config/nvim
-```
-
-#### Start Neovim
-
-```shell
-nvim
-```
+更新插件用 `:AstroUpdate`。
