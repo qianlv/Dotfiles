@@ -281,7 +281,32 @@ if [[ "$OS" == Linux && ( "$ID" == debian || "$ID" == ubuntu ) ]]; then
   fi
 fi
 
-# ---- 7. tmux 插件管理器 -------------------------------------------------------------
+# ---- 7. tmux（>= 3.6）和插件管理器 --------------------------------------------------
+# tmux 3.5a 会把 Neovim 启动时的一个查询（DECRQSS）当成 sixel 图像，在窗格左上角
+# 显示 "SIXEL IMAGE (1x1)"（tmux issue 4488，3.6 修复）。Debian/Ubuntu 自带的版本偏旧，
+# 所以版本不够时从 backports 装；backports 优先级低，只有这里用 -t 指定的包才从那里装。
+TMUX_MIN="3.6"
+tmux_now=""
+command -v tmux >/dev/null 2>&1 && tmux_now="$(tmux -V | awk '{print $2}')"
+if [[ ( "$ID" == debian || "$ID" == ubuntu ) ]] && { [[ -z "$tmux_now" ]] || version_lt "$tmux_now" "$TMUX_MIN"; }; then
+  # shellcheck disable=SC1091
+  codename="$(. /etc/os-release && echo "${VERSION_CODENAME:-}")"
+  if [[ -n "$codename" ]]; then
+    apt_repo="http://deb.debian.org/debian"
+    [[ "$ID" == ubuntu ]] && apt_repo="http://archive.ubuntu.com/ubuntu"
+    apt_list="/etc/apt/sources.list.d/${codename}-backports.list"
+    if [[ ! -e "$apt_list" && ! -e "${apt_list%.list}.sources" ]]; then
+      echo "deb $apt_repo $codename-backports main" | $SUDO tee "$apt_list" >/dev/null
+      $SUDO apt-get update --quiet
+    fi
+    log "从 backports 安装 tmux（需要 >= $TMUX_MIN，当前 ${tmux_now:-未安装}）"
+    $SUDO env DEBIAN_FRONTEND=noninteractive apt-get install -y -t "$codename-backports" tmux
+    tmux_now="$(tmux -V | awk '{print $2}')"
+    version_lt "$tmux_now" "$TMUX_MIN" &&
+      warn "backports 里也没有 >= $TMUX_MIN 的 tmux（现在是 $tmux_now），在 tmux 里打开 Neovim 时左上角会出现 SIXEL IMAGE (1x1)"
+  fi
+fi
+
 # tmux/.tmux.conf 用 TPM 管理插件
 if [[ ! -d "$HOME/.tmux/plugins/tpm/.git" ]]; then
   log "克隆 tmux 插件管理器 TPM"

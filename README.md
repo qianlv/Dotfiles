@@ -16,7 +16,7 @@ git clone git@github.com:qianlv/Dotfiles.git ~/Dotfiles
 3. 需要的话安装 nvm 和 Node LTS
 4. 克隆或更新 oh-my-zsh 和第三方插件
 5. 安装最新稳定版 Neovim（Linux）、tree-sitter CLI 和 Go（Debian/Ubuntu）
-6. 克隆 TPM 到 `~/.tmux/plugins/tpm`
+6. 需要的话把 tmux 升级到 3.6 以上（Debian/Ubuntu，从 backports 安装；3.5a 在打开 Neovim 时会在左上角显示 `SIXEL IMAGE (1x1)`），并克隆 TPM 到 `~/.tmux/plugins/tpm`
 7. 用 Stow 建立 `zsh/`、`tmux/`、`nvim/` 的符号链接。已有的同名文件会先备份成 `<名字>.bak.<时间>`；如果 `~/.config/nvim` 还是以前单独的 `astronvim_config` 仓库，整个目录会备份成 `nvim.bak.<时间>`
 8. 把默认 shell 改成 zsh
 
