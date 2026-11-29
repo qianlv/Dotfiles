@@ -1,10 +1,8 @@
 ---@type LazySpec
+-- 只有 astroui.lua 里 colorscheme = 指定的那个（gruvbox-material）会在启动时加载。
+-- 其余的按需加载：:colorscheme <名字> 切换过去时才加载，可用名字见各插件的 colors/ 目录，
+-- 例如 onedark、onedark_vivid、onelight、dracula、hardhacker、everforest。
 return {
-  {
-    "olimorris/onedarkpro.nvim",
-    priority = 1000, -- Ensure it loads first
-  },
-
   {
     "sainnhe/gruvbox-material",
     config = function()
@@ -22,8 +20,14 @@ return {
   },
 
   {
+    "olimorris/onedarkpro.nvim",
+    lazy = true,
+  },
+
+  {
     "Mofiqul/dracula.nvim",
     name = "dracula",
+    lazy = true,
     opts = function(_, opts)
       opts.italic_comments = true
       return opts
@@ -33,6 +37,7 @@ return {
   {
     "hardhackerlabs/theme-vim",
     name = "theme-vim",
+    lazy = true,
   },
 
   {
@@ -40,11 +45,8 @@ return {
     lazy = true,
     priority = 1000,
     config = function()
-      -- Optionally configure and load the colorscheme
-      -- directly inside the plugin declaration.
       vim.g.everforest_enable_italic = true
       vim.g.everforest_background = "medium"
-      -- vim.cmd.colorscheme "everforest"
     end,
   },
 }

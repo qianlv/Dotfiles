@@ -6,7 +6,8 @@ end
 return {
   {
     "saghen/blink.cmp",
-    build = 'cargo build --release',
+    -- 不写 build：在 release tag 上 blink.cmp 会自动下载预编译的模糊匹配库，
+    -- 不需要本机装 Rust（AstroNvim 已经设了 version = "^1"）。
     opts = function(_, opts)
       if not opts.keymap then opts.keymap = {} end
       opts.keymap["<C-b>"] = { "scroll_documentation_up", "fallback" }
@@ -33,10 +34,6 @@ return {
         end,
         "fallback",
       }
-
-      -- opts.fuzzy = {
-      --   implementation = "lua"
-      -- }
 
       return opts
     end,
