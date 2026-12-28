@@ -18,22 +18,4 @@ return {
   -- },
 
   { "akinsho/git-conflict.nvim", version = "*", config = true },
-
-  -- Supermaven AI 代码补全
-  {
-    "supermaven-inc/supermaven-nvim",
-    event = "VeryLazy",
-    opts = {
-      keymaps = {
-        accept_suggestion = nil, -- 禁用默认的 Tab 绑定，使用 blink.cmp 的 keymap
-        clear_suggestion = "<C-]>",
-        accept_word = "<C-j>",
-      },
-      ignore_filetypes = {},
-      color = {
-        suggestion_color = "#6e7681",
-        cterm = 244,
-      },
-    },
-  },
 }

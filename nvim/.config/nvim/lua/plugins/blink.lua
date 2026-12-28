@@ -13,18 +13,8 @@ return {
       opts.keymap["<C-b>"] = { "scroll_documentation_up", "fallback" }
       opts.keymap["<C-f>"] = { "scroll_documentation_down", "fallback" }
 
-      -- Tab 键配置：优先接受 Supermaven 建议，然后 blink.cmp 操作
+      -- Tab 键配置：blink.cmp 选择、补全
       opts.keymap["<Tab>"] = {
-        function(cmp)
-          local suggestion = require("supermaven-nvim.completion_preview")
-          if suggestion.has_suggestion() then
-            vim.schedule(function()
-              suggestion.on_accept_suggestion()
-            end)
-            return true
-          end
-          return false
-        end,
         "select_next",
         "snippet_forward",
         function(cmp)
