@@ -4,6 +4,13 @@
 -- You can also add or configure plugins by creating files in this `plugins/` folder
 -- Here are some examples:
 
+-- Treat `.rest` files as HTTP files for rest.nvim
+vim.filetype.add {
+  extension = {
+    rest = "http",
+  },
+}
+
 ---@type LazySpec
 return {
 

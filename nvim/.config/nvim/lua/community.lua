@@ -18,6 +18,8 @@ return {
   { import = "astrocommunity.lsp.nvim-lsp-endhints" },
   { import = "astrocommunity.split-and-window.colorful-winsep-nvim" },
   { import = "astrocommunity.terminal-integration.toggleterm-manager-nvim" },
+  { import = "astrocommunity.programming-language-support.rest-nvim" },
+
 
   { import = "astrocommunity.colorscheme.everforest" },
 
