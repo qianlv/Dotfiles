@@ -122,6 +122,12 @@ prompt_new_tab_name = false
 confirm_close = true
 # 标签栏放底部，贴近 tmux 底部 status bar
 tab_bar_position = "bottom"
+# herdr 0.9.5 的标签栏只能定制右侧状态区（左侧固定显示 tab），
+# 这里在右侧常驻显示当前 workspace 名称（脚本自己取 workspace label）
+tab_bar_right = [
+  { type = "command", command = "$HOME/.config/herdr/workspace-label.sh", interval_seconds = 1, timeout_seconds = 1 },
+]
+tab_bar_right_separator = " "
 # 去掉 pane 间距、外框和滚动条，贴近 tmux 的分隔线观感
 pane_gaps = false
 pane_outer_borders = false
@@ -129,10 +135,10 @@ pane_scrollbars = false
 # tmux: set -g focus-events on（切回终端时重绘）
 redraw_on_focus_gained = true
 mouse_scroll_lines = 3
-# 想完全复刻 tmux 的“没有侧边栏”，可改成 true + hidden（需重启生效）
-# sidebar_start_collapsed = false
-# sidebar_collapsed_mode = "compact"
+# prefix+b（toggle_sidebar）折叠时彻底隐藏侧边栏，不保留窄状态条
+sidebar_collapsed_mode = "hidden"
 
+status_indicators = "dots"
 [ui.toast]
 # tmux: monitor-activity on。herdr 的侧边栏本身会显示 agent 状态，
 # 这里再补一个应用内 toast（只影响后台 agent 状态变化，不会打扰当前 tab）
