@@ -1,7 +1,7 @@
 # ~/.config/herdr/config.toml
 #
 # 从 ~/Dotfiles/tmux/.tmux.conf 迁移而来，尽量保持 tmux 的快捷键和操作习惯：
-#   tmux session   -> herdr workspace（左侧栏 / prefix+s 切换）
+#   tmux session   -> herdr workspace（左侧栏 / prefix+w 切换 / prefix+s 搜索）
 #   tmux window    -> herdr tab      （底部标签栏，prefix+1..9 / Alt+1..9 切换）
 #   tmux pane      -> herdr pane     （prefix+hjkl 切换，prefix+% / " 分屏）
 #
@@ -30,13 +30,13 @@ prefix = "ctrl+s"
 # ---- 帮助 / 设置 / 脱离 ----------------------------------------------------
 # tmux: prefix+? 查看按键；prefix+d detach
 help = "prefix+?"
-settings = "prefix+shift+s"        # 原来的 prefix+s 让给 workspace 切换（见下）
+settings = "prefix+shift+s"        # 原来的 prefix+s 让给 herdr-bar 搜索（见文件末尾）
 detach = ["prefix+d", "prefix+q"]  # 以 tmux 的 prefix+d 为主，同时保留 herdr 默认的 prefix+q
 reload_config = "prefix+shift+r"
 
 # ---- 会话 / 工作区（≈ tmux session）---------------------------------------
-# 对应 tmux-fzf-session-switch 的 prefix+s；同时保留 herdr 默认的 prefix+w
-workspace_picker = ["prefix+s", "prefix+w"]
+# workspace 切换器保留 herdr 默认的 prefix+w；prefix+s 改给 herdr-bar 搜索
+workspace_picker = "prefix+w"
 goto = "prefix+g"                   # 全局跳转：workspace / tab / pane / agent
 new_workspace = "prefix+shift+n"
 rename_workspace = "prefix+shift+w"
@@ -103,13 +103,21 @@ rename_pane = "prefix+shift+p"
 # tmux: prefix+b 开关状态栏；herdr 最接近的是开关左侧栏
 toggle_sidebar = "prefix+b"
 
-# ---- workspace 导航模式（按 prefix+s / prefix+w 进入后）--------------------
+# ---- workspace 导航模式（按 prefix+w 进入后）-------------------------------
 navigate_workspace_up = "up"
 navigate_workspace_down = "down"
 navigate_pane_left = "h"
 navigate_pane_down = "j"
 navigate_pane_up = "k"
 navigate_pane_right = "l"
+
+# ---- 插件快捷键 -------------------------------------------------------------
+# leader + s：用 herdr-bar 模糊搜索并跳转 workspace / tab / pane / agent
+[[keys.command]]
+key = "prefix+s"
+type = "plugin_action"
+command = "herdr-bar.open"
+description = "command bar (herdr-bar)"
 
 [ui]
 # tmux: set -g mouse on
