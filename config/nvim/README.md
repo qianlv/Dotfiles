@@ -2,7 +2,7 @@
 
 基于 [AstroNvim](https://github.com/AstroNvim/AstroNvim) v7 的用户配置，需要 Neovim >= 0.12。
 
-它是 Dotfiles 仓库的 `nvim/` 包，由 GNU Stow 链接到 `~/.config/nvim`。要改请改仓库里的原件：`~/Dotfiles/nvim/.config/nvim/`。
+它是 Dotfiles 仓库的 `config/nvim/` 配置，由 GNU Stow 链接到 `~/.config/nvim`。要改请改仓库里的原件：`~/Dotfiles/config/nvim/`。
 
 | 文件 | 作用 |
 | --- | --- |

@@ -1,6 +1,6 @@
 # ~/.config/herdr/config.toml
 #
-# 从 ~/Dotfiles/tmux/.tmux.conf 迁移而来，尽量保持 tmux 的快捷键和操作习惯：
+# 从 ~/Dotfiles/tmux.conf 迁移而来，尽量保持 tmux 的快捷键和操作习惯：
 #   tmux session   -> herdr workspace（左侧栏 / prefix+w 切换 / prefix+s 搜索）
 #   tmux window    -> herdr tab      （底部标签栏，prefix+1..9 / Alt+1..9 切换）
 #   tmux pane      -> herdr pane     （prefix+hjkl 切换，prefix+% / " 分屏）

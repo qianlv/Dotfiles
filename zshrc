@@ -1,7 +1,7 @@
 # ~/.zshrc
 #
 # 这个文件由 Dotfiles 仓库管理（bootstrap.sh 用 GNU Stow 把它链接到 ~）。
-# 要改请改仓库里的原件：~/Dotfiles/zsh/
+# 要改请改仓库里的原件：~/Dotfiles/zshrc 和 ~/Dotfiles/config/zsh/
 #
 # 结构：
 #   .zshrc                        入口：加载 oh-my-zsh，再依次加载下面的模块
@@ -40,3 +40,4 @@ unset _module
 
 # ---- 提示符 ----------------------------------------------------------------------
 command -v starship >/dev/null && eval "$(starship init zsh)"
+

@@ -140,7 +140,7 @@ link_cmd bat batcat
 link_cmd fd fdfind
 
 # ---- 4. nvm / Node ---------------------------------------------------------------
-# zsh 从 ~/.nvm 按需加载 nvm（见 zsh/.config/zsh/env.zsh），Neovim 装 LSP 也需要 node。
+# zsh 从 ~/.nvm 按需加载 nvm（见 config/zsh/env.zsh），Neovim 装 LSP 也需要 node。
 if [[ ! -s "$HOME/.nvm/nvm.sh" ]]; then
   log "安装 nvm $NVM_VERSION 和 Node LTS"
   curl -fsSL "https://raw.githubusercontent.com/nvm-sh/nvm/$NVM_VERSION/install.sh" | bash
@@ -151,7 +151,7 @@ if [[ ! -s "$HOME/.nvm/nvm.sh" ]]; then
 fi
 
 # ---- 5. oh-my-zsh 和第三方插件 ----------------------------------------------------
-# 仓库名（最后一段）就是插件名，要和 zsh/.config/zsh/plugins.zsh 里 plugins=(...) 对得上。
+# 仓库名（最后一段）就是插件名，要和 config/zsh/plugins.zsh 里 plugins=(...) 对得上。
 OMZ_PLUGINS=(
   "zsh-users/zsh-completions"
   "Aloxaf/fzf-tab"
@@ -307,21 +307,22 @@ if [[ ( "$ID" == debian || "$ID" == ubuntu ) ]] && { [[ -z "$tmux_now" ]] || ver
   fi
 fi
 
-# tmux/.tmux.conf 用 TPM 管理插件
+# .tmux.conf 用 TPM 管理插件
 if [[ ! -d "$HOME/.tmux/plugins/tpm/.git" ]]; then
   log "克隆 tmux 插件管理器 TPM"
   clone_or_update https://github.com/tmux-plugins/tpm.git "$HOME/.tmux/plugins/tpm"
 fi
 
 # ---- 8. 建立符号链接 --------------------------------------------------------------
-# zsh/、tmux/、herdr/、nvim/ 是 Stow 包，里面的文件会被链接到 ~ 下对应的位置，例如：
-#   zsh/.zshrc                        -> ~/.zshrc
-#   zsh/.config/starship.toml         -> ~/.config/starship.toml
-#   tmux/.tmux.conf                   -> ~/.tmux.conf
-#   herdr/.config/herdr/config.toml   -> ~/.config/herdr/config.toml
-#   nvim/.config/nvim/init.lua        -> ~/.config/nvim/init.lua
+# 仓库布局：
+#   zshrc                   -> ~/.zshrc
+#   tmux.conf               -> ~/.tmux.conf
+#   config/                 -> ~/.config/（config/ 作为 Stow 包逐文件链接）
+#     starship.toml         -> ~/.config/starship.toml
+#     zsh/env.zsh           -> ~/.config/zsh/env.zsh
+#     herdr/config.toml     -> ~/.config/herdr/config.toml
+#     nvim/init.lua         -> ~/.config/nvim/init.lua
 # 已经存在的同名文件（不是指向本仓库的链接）会先备份成 <名字>.bak.<时间>。
-STOW_PKGS=(zsh tmux herdr nvim)
 
 # ~/.config/nvim 以前是单独的 astronvim_config 仓库。整个目录挪开备份，
 # 不然里面残留的 .git 会让 Neovim 的配置目录看起来还是一个 git 仓库。
@@ -331,26 +332,37 @@ if [[ -d "$XDG_CONFIG_HOME/nvim/.git" ]]; then
   mv "$XDG_CONFIG_HOME/nvim" "$nvim_old"
 fi
 
-backup_targets() { # backup_targets <包名>
-  local pkg=$1 rel target
-  (cd "$DOTFILES/$pkg" && find . -name .gitignore -prune -o \( -type f -o -type l \) -print) |
+backup_target() {
+  local target=$1
+  if [[ -e "$target" || -L "$target" ]]; then
+    case "$(readlink -f "$target")" in
+      "$DOTFILES"/*) ;; # 已经是指向本仓库的链接
+      *) mv "$target" "$target.bak.$(date +%Y%m%d%H%M%S)" ;;
+    esac
+  fi
+}
+
+link_home_file() { # link_home_file <源文件> <目标路径>
+  backup_target "$2"
+  mkdir -p -- "$(dirname -- "$2")"
+  ln -sfn "$1" "$2"
+}
+
+backup_config_targets() {
+  local rel
+  (cd "$DOTFILES/config" && find . \( -type f -o -type l \) -print) |
     while IFS= read -r rel; do
       rel="${rel#./}"
-      target="$HOME/$rel"
-      if [[ -e "$target" || -L "$target" ]]; then
-        case "$(readlink -f "$target")" in
-          "$DOTFILES"/*) ;; # 已经是指向本仓库的链接
-          *) mv "$target" "$target.bak.$(date +%Y%m%d%H%M%S)" ;;
-        esac
-      fi
+      backup_target "$XDG_CONFIG_HOME/$rel"
     done
 }
 
-for pkg in "${STOW_PKGS[@]}"; do
-  backup_targets "$pkg"
-done
-log "建立符号链接：${STOW_PKGS[*]}"
-stow --no-folding --restow --dir="$DOTFILES" --target="$HOME" "${STOW_PKGS[@]}"
+backup_config_targets
+link_home_file "$DOTFILES/zshrc" "$HOME/.zshrc"
+link_home_file "$DOTFILES/tmux.conf" "$HOME/.tmux.conf"
+log "建立符号链接：zshrc、tmux.conf -> $HOME，config/ -> $XDG_CONFIG_HOME"
+mkdir -p "$XDG_CONFIG_HOME"
+stow --no-folding --restow --dir="$DOTFILES" --target="$XDG_CONFIG_HOME" config
 
 # ---- 9. 默认 shell 改成 zsh --------------------------------------------------------
 zsh_path="$(command -v zsh || true)"
