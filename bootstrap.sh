@@ -314,13 +314,14 @@ if [[ ! -d "$HOME/.tmux/plugins/tpm/.git" ]]; then
 fi
 
 # ---- 8. 建立符号链接 --------------------------------------------------------------
-# zsh/、tmux/、nvim/ 是 Stow 包，里面的文件会被链接到 ~ 下对应的位置，例如：
-#   zsh/.zshrc                  -> ~/.zshrc
-#   zsh/.config/starship.toml   -> ~/.config/starship.toml
-#   tmux/.tmux.conf             -> ~/.tmux.conf
-#   nvim/.config/nvim/init.lua  -> ~/.config/nvim/init.lua
+# zsh/、tmux/、herdr/、nvim/ 是 Stow 包，里面的文件会被链接到 ~ 下对应的位置，例如：
+#   zsh/.zshrc                        -> ~/.zshrc
+#   zsh/.config/starship.toml         -> ~/.config/starship.toml
+#   tmux/.tmux.conf                   -> ~/.tmux.conf
+#   herdr/.config/herdr/config.toml   -> ~/.config/herdr/config.toml
+#   nvim/.config/nvim/init.lua        -> ~/.config/nvim/init.lua
 # 已经存在的同名文件（不是指向本仓库的链接）会先备份成 <名字>.bak.<时间>。
-STOW_PKGS=(zsh tmux nvim)
+STOW_PKGS=(zsh tmux herdr nvim)
 
 # ~/.config/nvim 以前是单独的 astronvim_config 仓库。整个目录挪开备份，
 # 不然里面残留的 .git 会让 Neovim 的配置目录看起来还是一个 git 仓库。
@@ -368,3 +369,4 @@ echo "接下来："
 echo "  1. 重新打开终端，或者运行 exec zsh"
 echo "  2. 运行一次 nvim，它会自动安装插件、LSP 和语法解析器，第一次比较久"
 echo "  3. 用 tmux 的话，进去后按 Ctrl-S 再按 I 安装 tmux 插件"
+echo "  4. 用 herdr 的话，装好后运行 herdr config check 检查配置；改完配置运行 herdr server reload-config"

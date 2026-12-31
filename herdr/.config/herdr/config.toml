@@ -1,0 +1,139 @@
+# ~/.config/herdr/config.toml
+#
+# 从 ~/Dotfiles/tmux/.tmux.conf 迁移而来，尽量保持 tmux 的快捷键和操作习惯：
+#   tmux session   -> herdr workspace（左侧栏 / prefix+s 切换）
+#   tmux window    -> herdr tab      （底部标签栏，prefix+1..9 / Alt+1..9 切换）
+#   tmux pane      -> herdr pane     （prefix+hjkl 切换，prefix+% / " 分屏）
+#
+# 改完配置后在运行中的 herdr 里执行：herdr server reload-config
+# 校验配置：herdr config check
+
+onboarding = false
+
+[theme]
+# 对应 tmux-gruvbox dark
+name = "gruvbox"
+
+[terminal]
+# 新开 tab / 分屏继承当前 pane 所在目录，
+# 对应 tmux 的 new-window / split-window -c "#{pane_current_path}"
+new_cwd = "follow"
+# tmux 默认启动 login shell，保持一致
+shell_mode = "login"
+# default_shell 留空：使用 $SHELL（zsh）
+
+[keys]
+# ---- 前缀键 ----------------------------------------------------------------
+# tmux: set-option -g prefix 'c-s'
+prefix = "ctrl+s"
+
+# ---- 帮助 / 设置 / 脱离 ----------------------------------------------------
+# tmux: prefix+? 查看按键；prefix+d detach
+help = "prefix+?"
+settings = "prefix+shift+s"        # 原来的 prefix+s 让给 workspace 切换（见下）
+detach = ["prefix+d", "prefix+q"]  # 以 tmux 的 prefix+d 为主，同时保留 herdr 默认的 prefix+q
+reload_config = "prefix+shift+r"
+
+# ---- 会话 / 工作区（≈ tmux session）---------------------------------------
+# 对应 tmux-fzf-session-switch 的 prefix+s；同时保留 herdr 默认的 prefix+w
+workspace_picker = ["prefix+s", "prefix+w"]
+goto = "prefix+g"                   # 全局跳转：workspace / tab / pane / agent
+new_workspace = "prefix+shift+n"
+rename_workspace = "prefix+shift+w"
+close_workspace = "prefix+shift+d"
+
+# ---- 窗口 / 标签（≈ tmux window）------------------------------------------
+# tmux: prefix+c 新建窗口（继承当前目录）
+new_tab = "prefix+c"
+# tmux: prefix+, 重命名窗口；同时保留 herdr 默认的 prefix+shift+t
+rename_tab = ["prefix+comma", "prefix+shift+t"]
+# tmux: prefix+p / prefix+n 切换上/下一个窗口
+previous_tab = "prefix+p"
+next_tab = "prefix+n"
+# tmux: prefix+1..9 切窗口；同时支持 tmux.conf 里的 Alt+1..9 直接切窗口
+switch_tab = ["prefix+1..9", "alt+1..9"]
+# tmux: prefix+& 关闭窗口；同时保留 herdr 默认的 prefix+shift+x
+close_tab = ["prefix+ampersand", "prefix+shift+x"]
+# tmux-pain-control: < / > 把当前窗口左移/右移
+move_tab_previous = "prefix+<"
+move_tab_next = "prefix+>"
+
+# ---- 分屏 ------------------------------------------------------------------
+# tmux: % 左右分屏（pain-control 里 | 和 \ 也是左右分屏），保留 herdr 默认的 prefix+v
+split_vertical = ["prefix+percent", "prefix+backslash", "prefix+|", "prefix+v"]
+# tmux: " 上下分屏（pain-control 里 - 和 _ 也是上下分屏），保留 herdr 默认的 prefix+minus
+split_horizontal = ["prefix+double_quote", "prefix+minus", "prefix+_"]
+# tmux: prefix+x 关闭 pane，prefix+z 缩放 pane
+close_pane = "prefix+x"
+zoom = "prefix+z"
+# herdr 自带 resize mode（prefix+r 后 hjkl 调整大小）
+resize_mode = "prefix+r"
+
+# ---- pane 导航（tmux-pain-control: prefix+hjkl）-----------------------------
+focus_pane_left = "prefix+h"
+focus_pane_down = "prefix+j"
+focus_pane_up = "prefix+k"
+focus_pane_right = "prefix+l"
+# tmux: prefix+o 轮换 pane；保留 herdr 默认的 prefix+tab
+cycle_pane_next = ["prefix+o", "prefix+tab"]
+cycle_pane_previous = "prefix+shift+tab"
+# tmux: prefix+; 回到上一个 pane
+last_pane = "prefix+semicolon"
+# herdr 默认的 prefix+o 是“打开通知目标”，给 tmux 的轮换 pane 让位
+open_notification_target = "prefix+shift+o"
+
+# ---- 调整 pane 大小（tmux-pain-control: prefix+Shift+hjkl）------------------
+# herdr 默认把 Shift+hjkl 用于 swap_pane，这里清空 swap 绑定，改回 tmux 的 resize
+resize_pane_left = "prefix+shift+h"
+resize_pane_down = "prefix+shift+j"
+resize_pane_up = "prefix+shift+k"
+resize_pane_right = "prefix+shift+l"
+swap_pane_left = ""
+swap_pane_down = ""
+swap_pane_up = ""
+swap_pane_right = ""
+
+# ---- copy mode（vi 键位）----------------------------------------------------
+# tmux: prefix+[ 进入 copy-mode，v 开始选择，y 复制（herdr 内置同样按键）
+copy_mode = "prefix+["
+edit_scrollback = "prefix+e"
+rename_pane = "prefix+shift+p"
+
+# ---- 状态栏 / 侧边栏 -------------------------------------------------------
+# tmux: prefix+b 开关状态栏；herdr 最接近的是开关左侧栏
+toggle_sidebar = "prefix+b"
+
+# ---- workspace 导航模式（按 prefix+s / prefix+w 进入后）--------------------
+navigate_workspace_up = "up"
+navigate_workspace_down = "down"
+navigate_pane_left = "h"
+navigate_pane_down = "j"
+navigate_pane_up = "k"
+navigate_pane_right = "l"
+
+[ui]
+# tmux: set -g mouse on
+mouse_capture = true
+# tmux-yank 风格：鼠标选中即复制
+copy_on_select = true
+# 不强制给新 tab 起名字，和 tmux prefix+c 一样立即创建
+prompt_new_tab_name = false
+# 关闭 workspace 前仍确认一次，避免误关整个会话；想完全像 tmux 可改成 false
+confirm_close = true
+# 标签栏放底部，贴近 tmux 底部 status bar
+tab_bar_position = "bottom"
+# 去掉 pane 间距、外框和滚动条，贴近 tmux 的分隔线观感
+pane_gaps = false
+pane_outer_borders = false
+pane_scrollbars = false
+# tmux: set -g focus-events on（切回终端时重绘）
+redraw_on_focus_gained = true
+mouse_scroll_lines = 3
+# 想完全复刻 tmux 的“没有侧边栏”，可改成 true + hidden（需重启生效）
+# sidebar_start_collapsed = false
+# sidebar_collapsed_mode = "compact"
+
+[ui.toast]
+# tmux: monitor-activity on。herdr 的侧边栏本身会显示 agent 状态，
+# 这里再补一个应用内 toast（只影响后台 agent 状态变化，不会打扰当前 tab）
+delivery = "herdr"

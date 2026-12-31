@@ -1,6 +1,6 @@
 # Dotfiles
 
-[zsh](zsh/)、[tmux](tmux/)、[Neovim](nvim/) 的配置，外加一些模板和笔记。用 [GNU Stow](https://www.gnu.org/software/stow/) 把配置链接到主目录，改仓库里的原件就等于改了正在生效的配置。
+[zsh](zsh/)、[tmux](tmux/)、[herdr](herdr/)、[Neovim](nvim/) 的配置，外加一些模板和笔记。用 [GNU Stow](https://www.gnu.org/software/stow/) 把配置链接到主目录，改仓库里的原件就等于改了正在生效的配置。
 
 ## 安装
 
@@ -17,7 +17,7 @@ git clone git@github.com:qianlv/Dotfiles.git ~/Dotfiles
 4. 克隆或更新 oh-my-zsh 和第三方插件
 5. 安装最新稳定版 Neovim（Linux）、tree-sitter CLI 和 Go（Debian/Ubuntu）
 6. 需要的话把 tmux 升级到 3.6 以上（Debian/Ubuntu，从 backports 安装；3.5a 在打开 Neovim 时会在左上角显示 `SIXEL IMAGE (1x1)`），并克隆 TPM 到 `~/.tmux/plugins/tpm`
-7. 用 Stow 建立 `zsh/`、`tmux/`、`nvim/` 的符号链接。已有的同名文件会先备份成 `<名字>.bak.<时间>`；如果 `~/.config/nvim` 还是以前单独的 `astronvim_config` 仓库，整个目录会备份成 `nvim.bak.<时间>`
+7. 用 Stow 建立 `zsh/`、`tmux/`、`herdr/`、`nvim/` 的符号链接。已有的同名文件会先备份成 `<名字>.bak.<时间>`；如果 `~/.config/nvim` 还是以前单独的 `astronvim_config` 仓库，整个目录会备份成 `nvim.bak.<时间>`
 8. 把默认 shell 改成 zsh
 
 **已实测：Debian 13（WSL2）。** macOS（Homebrew）和 Arch 的软件包列表写好了，但还没有在真机上跑过，出错请对照脚本里的列表手动安装。
@@ -29,6 +29,7 @@ git clone git@github.com:qianlv/Dotfiles.git ~/Dotfiles
 - 重新打开终端，或者 `exec zsh`
 - 运行一次 `nvim`，它会自动安装插件、LSP 和语法解析器，第一次比较久
 - 用 tmux 的话，进去后按 `Ctrl-S` 再按 `I` 安装 tmux 插件
+- 用 herdr 的话，先装好 herdr（见 <https://herdr.dev>），再运行 `herdr config check` 检查配置；改了配置后运行 `herdr server reload-config`
 
 ## 目录结构
 
@@ -39,7 +40,8 @@ git clone git@github.com:qianlv/Dotfiles.git ~/Dotfiles
 | `zsh/.zshrc` | 入口：加载 oh-my-zsh，再依次加载模块 |
 | `zsh/.config/zsh/*.zsh` | 模块：插件、环境变量、选项、别名、函数、快捷键、操作系统相关设置 |
 | `zsh/.config/starship.toml` | 提示符 |
-| `tmux/.tmux.conf` | tmux 配置（Stow 包） |
+| `tmux/.tmux.conf` | tmux 配置（Stow 包，保留作回退） |
+| `herdr/.config/herdr/config.toml` | herdr 配置（Stow 包），快捷键从 tmux 配置迁移而来 |
 | `nvim/.config/nvim/` | Neovim 配置，AstroNvim v7（Stow 包），详见其中的 [README](nvim/.config/nvim/README.md) |
 | `templates/clangd/` | `.clang-format`、`.clang-tidy`，需要时拷贝到项目根目录 |
 | `windows/` | Windows 侧的配置，不参与 Stow，手动复制 |
@@ -59,7 +61,7 @@ git clone git@github.com:qianlv/Dotfiles.git ~/Dotfiles
 在某个包里新增文件后要重新建立链接：
 
 ```sh
-stow --no-folding --restow --dir="$HOME/Dotfiles" --target="$HOME" zsh tmux nvim
+stow --no-folding --restow --dir="$HOME/Dotfiles" --target="$HOME" zsh tmux herdr nvim
 ```
 
 ## 更新
